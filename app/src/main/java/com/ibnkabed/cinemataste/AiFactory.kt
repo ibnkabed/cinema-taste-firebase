@@ -89,11 +89,15 @@ class HybridCinemaAi(context: Context) : CinemaAi {
     override suspend fun fit(title: Title, profile: Profile, language: String): Fit {
         val schema = Schema.obj(mapOf(
             "score" to Schema.integer(), "reasons" to Schema.array(Schema.string()), "risk" to Schema.string(),
+            "story" to Schema.integer(), "characters" to Schema.integer(), "pace" to Schema.integer(),
+            "atmosphere" to Schema.integer(), "ending" to Schema.integer(),
         ))
         val prompt = """
             You judge whether a film or series fits ONE viewer's taste. Use only the viewer's journal below and the synopsis.
             Return a score from 0 to 100 (50 = no signal either way), up to three short reasons tied to titles or lenses in the journal,
             and one short risk (what might disappoint this viewer). Write reasons and risk in ${lang(language)}.
+            Also score each of the five lenses 0 to 100 for how well this title should satisfy THIS viewer on it:
+            story, characters, pace, atmosphere, ending.
             Viewer's journal:
             ${tasteBrief(profile).ifBlank { "No titles rated yet." }}
             Candidate: ${title.name}${title.year?.let { " ($it)" } ?: ""}${if (title.series) ", series" else ", film"}; genres: ${title.genres.joinToString().ifBlank { "unknown" }}
@@ -103,7 +107,8 @@ class HybridCinemaAi(context: Context) : CinemaAi {
         val o = JSONObject(r.text ?: "{}")
         val reasons = o.optJSONArray("reasons")
         return Fit(o.optInt("score", 50).coerceIn(0, 100),
-            (0 until (reasons?.length() ?: 0)).map { reasons!!.getString(it) }.take(3), o.optString("risk"), onDevice(r))
+            (0 until (reasons?.length() ?: 0)).map { reasons!!.getString(it) }.take(3), o.optString("risk"), onDevice(r),
+            Lens.entries.filter { o.has(it.name.lowercase()) }.associateWith { o.getInt(it.name.lowercase()).coerceIn(0, 100) })
     }
 
     override suspend fun portrait(profile: Profile, language: String): AiText {

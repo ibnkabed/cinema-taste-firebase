@@ -6,11 +6,15 @@ Cinema Taste is your film and series journal on Android. Rate what you watch and
 
 Built for **#BuildHybridAI 2026** with the **Firebase AI Logic hybrid inference SDK**: your taste journal is personal, so every AI request goes to **Gemini Nano on the phone first** and only falls back to **Gemini in the cloud** when the phone has no on-device model.
 
+## Sections
+
+Home (tonight) · My lists: «To watch» queue and Watchlist candidates, ranked by fit · **Discover**: TMDb search with posters and what's new this week (your own free TMDb key, kept on the phone) · Watched, series seasons with new-season alerts, and the archive · More: my taste, settings with an optional link to your own Jellyfin library (💾), about.
+
 ## What the AI does
 
 | Feature | Input | Output | Where it runs |
 | --- | --- | --- | --- |
-| **Will I like it?** | A watchlist title's synopsis + your journal | Structured JSON: fit score 0–100, up to three reasons tied to titles you rated, one risk | On-device (JSON schema), cloud fallback |
+| **Will I like it?** | A title's synopsis + your journal | Structured JSON: fit score 0–100, a score for each of the five lenses, up to three reasons tied to titles you rated, one risk | On-device (JSON schema), cloud fallback |
 | **What should I watch tonight?** | Your mood + the watchlist ranked by fit | One pick with a two-sentence reason | On-device, cloud fallback |
 | **Describe my taste** | Your ratings, lenses and notes | Four sentences: what you love, what you avoid, one non-obvious pattern | On-device, cloud fallback |
 

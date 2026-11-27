@@ -3,7 +3,7 @@ package com.ibnkabed.cinemataste
 import android.content.Context
 
 /** Where a model's answer ran: on the phone (Gemini Nano) or in the cloud (Gemini). */
-data class Fit(val score: Int, val reasons: List<String>, val risk: String, val onDevice: Boolean)
+data class Fit(val score: Int, val reasons: List<String>, val risk: String, val onDevice: Boolean, val lenses: Map<Lens, Int> = emptyMap())
 data class AiText(val text: String, val onDevice: Boolean)
 
 /** AI features. Only the contest build has them; the HUAWEI build gets null from [AiFactory]. */
