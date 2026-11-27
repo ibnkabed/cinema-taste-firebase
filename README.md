@@ -1,6 +1,6 @@
 # Cinema Taste — a film journal that learns what you like
 
-**Demo video:** https://youtu.be/9QJQ4FGCUR0 · **APK:** https://github.com/ibnkabed/cinema-taste-android/releases/tag/v1.0
+**Demo video:** https://youtu.be/eQSn-ArOLuQ · **APK:** https://github.com/ibnkabed/cinema-taste-android/releases/tag/v1.0
 
 Cinema Taste is your film and series journal on Android. Rate what you watch and what mattered in it (story, characters, pace, atmosphere, ending), keep a watchlist with a line about each title, and see which titles fit your taste before you spend an evening on them.
 
