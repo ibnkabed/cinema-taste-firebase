@@ -1,5 +1,7 @@
 # Cinema Taste — a film journal that learns what you like
 
+**Demo video:** https://youtu.be/pPfDgW1SIyw · **APK:** https://github.com/ibnkabed/cinema-taste-android/releases/tag/v1.0
+
 Cinema Taste is your film and series journal on Android. Rate what you watch and what mattered in it (story, characters, pace, atmosphere, ending), keep a watchlist with a line about each title, and see which titles fit your taste before you spend an evening on them.
 
 Built for **#BuildHybridAI 2026** with the **Firebase AI Logic hybrid inference SDK**: your taste journal is personal, so every AI request goes to **Gemini Nano on the phone first** and only falls back to **Gemini in the cloud** when the phone has no on-device model.
