@@ -21,18 +21,13 @@ Without AI the app still ranks the watchlist from your genre ratings (a transpar
 - **App Check**: enforced for AI Logic; the debug provider is installed for the contest build.
 - **Remote Config**: `cloud_model` and `inference_mode` switch the cloud model or the hybrid mode without a new release.
 
-## Two builds from one codebase
-
-- `contest` flavor — the hybrid AI version (application id `com.ibnkabed.cinemataste.hybrid`).
-- `huawei` flavor — the same journal with the rule score only, no AI and no Google services, for HUAWEI AppGallery.
-
 ## Build
 
 Requirements: JDK 17, Android SDK 36.
 
 1. Create a Firebase project, enable **AI Logic** (Gemini Developer API), and register an Android app with package `com.ibnkabed.cinemataste.hybrid`.
 2. Create `firebase.properties` in the project root (git-ignored) with `apiKey`, `appId`, `projectId`, `senderId`.
-3. `gradle assembleContestDebug`, install, and register the App Check debug token printed in logcat in the Firebase console.
+3. `gradle assembleDebug`, install, and register the App Check debug token printed in logcat in the Firebase console.
 
 ## Privacy
 

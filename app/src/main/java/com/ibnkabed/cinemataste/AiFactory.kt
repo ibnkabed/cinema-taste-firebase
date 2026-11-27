@@ -113,7 +113,7 @@ class HybridCinemaAi(context: Context) : CinemaAi {
             ${tasteBrief(profile).ifBlank { "No titles rated yet." }}
         """.trimIndent()
         val r = model().generateContent(prompt)
-        return AiText(r.text?.trim().orEmpty(), onDevice(r))
+        return AiText(clean(r.text), onDevice(r))
     }
 
     override suspend fun tonight(mood: String, candidates: List<Pair<Title, Int>>, profile: Profile, language: String): AiText {
@@ -127,8 +127,11 @@ class HybridCinemaAi(context: Context) : CinemaAi {
             Start the answer with the title's name.
         """.trimIndent()
         val r = model().generateContent(prompt)
-        return AiText(r.text?.trim().orEmpty(), onDevice(r))
+        return AiText(clean(r.text), onDevice(r))
     }
+
+    /** Answers are shown as plain text: drop markdown emphasis and turn list stars into bullets. */
+    private fun clean(s: String?) = s.orEmpty().replace("**", "").replace(Regex("\\*([^*\\n]+)\\*"), "$1").replace(Regex("(?m)^\\s*[*-]\\s+"), "• ").trim()
 
     companion object {
         const val CLOUD_MODEL = "cloud_model"
