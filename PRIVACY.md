@@ -14,7 +14,7 @@ Last updated: November 27, 2026. Applies to Cinema Taste on HUAWEI AppGallery an
 - Remove the keys at any time in Settings, and delete all titles (About → Delete all titles) or uninstall the app.
 
 ## Contact
-Open an issue at https://github.com/ibnkabed/cinema-taste-android/issues
+Open an issue at https://github.com/ibnkabed/cinema-taste-firebase/issues
 
 ---
 
